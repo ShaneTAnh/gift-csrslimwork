@@ -42,9 +42,8 @@ h1 span{color:var(--red)}
 .six .u span{font-size:13px;font-weight:800;letter-spacing:.14em}
 .gem{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--red-deep);font-weight:800;font-size:23px;letter-spacing:.05em;padding:8px 22px;border-radius:100px;box-shadow:0 5px 0 var(--red-deep);margin:12px 0 14px}
 .gem svg{width:24px;height:24px;fill:var(--red);flex:0 0 auto}
-.value{background:rgba(120,10,16,.35);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:8px 22px;margin:0 0 12px}
-.value .k{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.value b{display:block;font-size:38px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:440px;margin:0 0 12px}
+.perks span{background:rgba(120,10,16,.38);border:1.5px solid rgba(255,255,255,.55);border-radius:100px;padding:4px 12px;font-size:12.5px;font-weight:700;line-height:1.25}
 .draw{font-size:14px;font-weight:700;margin:0}
 .count{display:inline-block;margin-top:7px;background:#fff;color:var(--red-deep);font-weight:800;font-size:13px;border-radius:100px;padding:4px 14px}
 /* Bảng thao tác */
@@ -75,7 +74,7 @@ button:disabled{opacity:.55;cursor:default}
 .rules li{margin:0 0 6px}
 .rules b{color:var(--ink)}
 footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.six .n{font-size:72px;text-shadow:0 4px 0 var(--red-deep)}.six .u b{font-size:22px}.six .u span{font-size:11px}.gem{font-size:17px;padding:6px 16px;margin:8px 0 10px;box-shadow:0 4px 0 var(--red-deep)}.gem svg{width:19px;height:19px}.value{padding:4px 16px;margin-bottom:8px}.value b{font-size:28px}.prize-in{padding:12px 10px}.prize .eyebrow{display:none}.draw{font-size:13px}.count{margin-top:5px}.sv{display:none}h1{font-size:17px}.logo{height:26px}.t{padding-left:10px}.wrap{padding-top:10px}.strip{margin:8px 0}.hint{font-size:12.5px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.six .n{font-size:72px;text-shadow:0 4px 0 var(--red-deep)}.six .u b{font-size:22px}.six .u span{font-size:11px}.gem{font-size:17px;padding:6px 16px;margin:8px 0 10px;box-shadow:0 4px 0 var(--red-deep)}.gem svg{width:19px;height:19px}.perks{margin-bottom:8px;gap:5px}.perks span{font-size:11px;padding:3px 9px}.prize-in{padding:12px 10px}.prize .eyebrow{display:none}.draw{font-size:13px}.count{margin-top:5px}.sv{display:none}h1{font-size:17px}.logo{height:26px}.t{padding-left:10px}.wrap{padding-top:10px}.strip{margin:8px 0}.hint{font-size:12.5px}}
 @media(max-width:340px){.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -93,8 +92,8 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
   <div class="prize-in">
     <div class="eyebrow">Quà tặng duy nhất</div>
     <div class="six"><span class="n">6</span><span class="u"><b>THÁNG</b><span>MIỄN PHÍ</span></span></div>
-    <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z"/></svg>GEMINI PRO</div>
-    <div class="value"><span class="k">Trị giá</span><b id="prizeVal">2.934.000 ₫</b></div>
+    <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z"/></svg>GOOGLE AI PRO · 5 TB</div>
+    <div class="perks"><span>Ứng dụng Gemini: hạn mức cao gấp 4 lần</span><span>Bộ nhớ 5 TB</span><span>Google Flow</span><span>Gemini Notebook</span><span>Google AI Studio</span><span>Antigravity</span></div>
     <p class="draw">Bốc thăm công khai ngày 9/12</p>
     <span id="count" class="count" role="timer"></span>
   </div>
@@ -139,7 +138,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
     <ul class="rules">
       <li><b>Vé khảo sát:</b> mỗi mã nhân viên đã làm khảo sát = 1 vé, tự động.</li>
       <li><b>Vé rủ:</b> mỗi đồng nghiệp bạn rủ làm khảo sát = +1 vé; ghi nhận trước hết 6/12 = +2 vé. Cả người rủ và người được rủ đều phải đã làm khảo sát. Mỗi người chỉ được ghi nhận là người được rủ một lần. Không giới hạn số vé.</li>
-      <li><b>Quà:</b> 6 tháng Gemini Pro (Google One), trị giá 2.934.000 ₫ (6 × 489.000 ₫/tháng). Chỉ có một phần quà.</li>
+      <li><b>Quà:</b> 6 tháng gói Google AI Pro (5 TB): ứng dụng Gemini hạn mức cao gấp 4 lần, Google Flow, Gemini Notebook, Google AI Studio, Antigravity, bộ nhớ 5 TB và các lợi ích khác của gói. Chỉ có một phần quà.</li>
       <li><b>Lịch:</b> nhận lượt rủ đến hết 8/12, bốc thăm công khai 9/12. Ban tổ chức kiểm tra mẫu; gian lận bị loại và vé bị hủy. Số vé là tạm tính.</li>
       <li><b>Riêng tư:</b> khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên (và ảnh nếu bạn gửi) chỉ dùng để xác minh và trao quà, được xóa sau thời hạn công ty phê duyệt.</li>
     </ul>
@@ -235,7 +234,7 @@ async function compress(f) {
 let shareText = '';
 function showShare(id) {
   const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(id);
-  shareText = 'Mình vừa làm khảo sát SLIM WORK Campaign. Bạn làm khảo sát tại https://csrslimwork.ap.vn/ rồi ghi nhận mình là người rủ tại đây, bạn có vé bốc thăm 6 tháng Gemini Pro (khảo sát xong là có vé), mình được thêm vé nhé: ' + link;
+  shareText = 'Mình vừa làm khảo sát SLIM WORK Campaign. Bạn làm khảo sát tại https://csrslimwork.ap.vn/ rồi ghi nhận mình là người rủ tại đây, bạn có vé bốc thăm 6 tháng Google AI Pro (5 TB) (khảo sát xong là có vé), mình được thêm vé nhé: ' + link;
   $('shareRow').hidden = false;
   $('copyStatus').textContent = '';
 }
@@ -388,23 +387,9 @@ $('form').addEventListener('submit', async e => {
   }
   function start() { if (!reduce && shown && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(loop); } }
 
-  var counted = false, val = document.getElementById('prizeVal'), TARGET = 2934000;
-  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; };
-  function countUp() {
-    if (counted || !val) return; counted = true;
-    if (reduce) { val.textContent = fmt(TARGET); return; }
-    var t0 = 0;
-    (function step(now) {
-      if (!t0) t0 = now;
-      var k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
-      val.textContent = fmt(Math.round(TARGET * e / 1000) * 1000);
-      if (k < 1) requestAnimationFrame(step); else val.textContent = fmt(TARGET);
-    })(performance.now());
-  }
-
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { shown = es[0].isIntersecting; if (shown) { countUp(); start(); } }, { threshold: .15 }).observe(card);
-  } else { shown = true; countUp(); start(); }
+    new IntersectionObserver(function (es) { shown = es[0].isIntersecting; if (shown) start(); }, { threshold: .15 }).observe(card);
+  } else { shown = true; start(); }
   document.addEventListener('visibilitychange', start);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(card); else { window.addEventListener('resize', resize); }
   resize();
