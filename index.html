@@ -22,6 +22,7 @@ h1{font-size:36px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:
 h1 span{color:var(--red)}
 h2{font-size:18px;font-weight:800;margin:0 0 12px}
 p{margin:8px 0}
+a{color:var(--red-deep);font-weight:700}
 .lead{color:var(--muted);font-size:17px}
 .prize{background:var(--red);border-color:var(--red);color:#fff}
 .prize .eyebrow{color:#fff}
@@ -36,6 +37,8 @@ ol li:last-child{margin-bottom:0}
 .pill{flex:0 0 auto;background:var(--tint);color:var(--red-deep);font-weight:700;font-size:14px;border-radius:100px;padding:4px 12px}
 .cta{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px;border-radius:16px}
 .cta:hover{background:var(--red-deep)}
+.cta.alt{background:#fff;color:var(--red-deep);border:2px solid var(--red-deep);margin-bottom:12px}
+.cta.alt:hover{background:var(--tint)}
 .cta[aria-disabled=true]{background:#c9c5c6;color:#fff;pointer-events:none}
 .hint{font-size:13px;color:var(--muted);text-align:center}
 ul{margin:0;padding-left:20px;color:var(--muted)}
@@ -64,7 +67,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px}
 <section class="card">
   <h2>Tham gia thế nào</h2>
   <ol>
-    <li><span class="num">1</span><span>Làm khảo sát của công ty (khảo sát ẩn danh).</span></li>
+    <li><span class="num">1</span><span>Làm khảo sát của công ty tại <a href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">csrslimwork.ap.vn</a> (khảo sát ẩn danh).</span></li>
     <li><span class="num">2</span><span>Chụp màn hình thông báo hoàn thành, không chứa câu trả lời.</span></li>
     <li><span class="num">3</span><span>Gửi ảnh cùng mã nhân viên tại trang gửi hồ sơ để nhận vé ngay.</span></li>
     <li><span class="num">4</span><span>Rủ thêm đồng nghiệp: có người rủ thì cả hai cùng nhận vé.</span></li>
@@ -79,6 +82,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px}
 </section>
 
 <section class="card">
+  <a class="cta alt" href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">Bước 1: Làm khảo sát</a>
   <a id="cta" class="cta" href="#" aria-disabled="true">Trang gửi hồ sơ sắp mở</a>
   <p class="hint">Trang gửi hồ sơ chạy trên Google Apps Script và có thể yêu cầu đăng nhập Google.</p>
 </section>
