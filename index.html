@@ -107,11 +107,11 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
   </div>
 
   <div id="t-send" class="tp">
-    <p class="hint">Làm khảo sát xong là tự có 1 vé. Mỗi đồng nghiệp bạn rủ làm khảo sát: <b>bạn +1 vé</b> (×2 nếu ghi nhận trước hết 6/12).</p>
+    <p class="hint">Làm khảo sát xong là tự có 1 vé. Mỗi đồng nghiệp bạn rủ làm khảo sát: <b>bạn +1 vé</b> (×2 nếu ghi nhận trước hết 6/12). Ghi mã dạng 2xxxxxx, <b>không cần 300-</b>.</p>
     <form id="form">
       <div class="two">
-        <div><label for="a">Người rủ (bạn)</label><input id="a" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" required></div>
-        <div><label for="b">Người được rủ</label><input id="b" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" required></div>
+        <div><label for="a">Người rủ (bạn)</label><input id="a" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
+        <div><label for="b">Người được rủ</label><input id="b" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
       </div>
       <label class="file" for="file"><span id="fileName">📷 Đính kèm ảnh xác nhận (không bắt buộc)</span></label>
       <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -126,7 +126,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
   </div>
 
   <div id="t-mine" class="tp" hidden>
-    <p class="hint">Nhập mã nhân viên để xem số vé hiện có.</p>
+    <p class="hint">Nhập mã nhân viên để xem số vé hiện có. Chỉ cần ghi phần số 2xxxxxx, <b>không cần ghi 300-</b>.</p>
     <form id="mineForm" class="row">
       <input id="mineId" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" aria-label="Mã nhân viên">
       <button id="mine" class="go sm">Xem vé</button>
