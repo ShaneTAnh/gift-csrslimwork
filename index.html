@@ -24,10 +24,6 @@ h2{font-size:18px;font-weight:800;margin:0 0 12px}
 p{margin:8px 0}
 a{color:var(--red-deep);font-weight:700}
 .lead{color:var(--muted);font-size:17px}
-.prize{background:var(--red);border-color:var(--red);color:#fff}
-.prize .eyebrow{color:#fff}
-.prize .big{font-size:26px;line-height:1.2;font-weight:800;margin:6px 0 8px}
-.prize p{font-size:19px;font-weight:700;margin:4px 0}
 ol{list-style:none;margin:0;padding:0}
 ol li{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
 ol li:last-child{margin-bottom:0}
@@ -45,6 +41,26 @@ ul{margin:0;padding-left:20px;color:var(--muted)}
 li{margin:6px 0}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px}
 @media(max-width:480px){h1{font-size:32px}.card{padding:20px;border-radius:24px}}
+/* Quà tặng: thẻ đỏ Orion + canvas pháo giấy (không dùng gradient) */
+.prize{position:relative;overflow:hidden;background:var(--red);border-color:var(--red);color:#fff;padding:0;text-align:center}
+.prize canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.prize-in{position:relative;padding:26px 18px 24px}
+.prize .eyebrow{color:#fff;letter-spacing:.16em}
+.six{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 0;line-height:1}
+.six .n{font-size:132px;font-weight:800;letter-spacing:-.05em;text-shadow:0 7px 0 var(--red-deep)}
+.six .u{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px}
+.six .u b{font-size:36px;font-weight:800;letter-spacing:.02em;text-shadow:0 4px 0 var(--red-deep)}
+.six .u span{font-size:14px;font-weight:800;letter-spacing:.14em}
+.gem{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red-deep);font-weight:800;font-size:26px;letter-spacing:.05em;padding:10px 24px;border-radius:100px;box-shadow:0 6px 0 var(--red-deep);margin:14px 0 4px}
+.gem svg{width:28px;height:28px;fill:var(--red);flex:0 0 auto}
+.free{font-size:16px;font-weight:700;margin:14px 0 16px}
+.value{background:rgba(120,10,16,.35);border:2px solid rgba(255,255,255,.55);border-radius:20px;padding:14px 12px;margin:0 auto 16px;max-width:360px}
+.value .k{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.value b{display:block;font-size:42px;line-height:1.1;font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
+.value small{font-size:14px;font-weight:700}
+.draw{font-size:15px;font-weight:700;margin:0}
+.count{display:inline-block;margin-top:8px;background:#fff;color:var(--red-deep);font-weight:800;border-radius:100px;padding:5px 16px}
+@media(max-width:480px){.six .n{font-size:112px}.six .u b{font-size:30px}.value b{font-size:36px}.gem{font-size:22px;padding:9px 20px}}
 </style>
 </head>
 <body>
@@ -57,11 +73,16 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px}
   <p class="lead">Làm khảo sát = 1 vé, tự động tính. Rủ đồng nghiệp làm khảo sát = thêm vé cho người rủ. Vé không giới hạn: vé càng nhiều, cơ hội càng cao.</p>
 </header>
 
-<section class="card prize">
-  <div class="eyebrow">Quà tặng</div>
-  <div class="big">6 tháng Gemini Pro miễn phí</div>
-  <p>Gói Google One, trị giá 2.934.000 ₫ (6 tháng × 489.000 ₫/tháng)</p>
-  <p>Chỉ có một phần quà</p>
+<section class="card prize" id="prize">
+  <canvas id="prizeFx" aria-hidden="true"></canvas>
+  <div class="prize-in">
+    <div class="eyebrow">Quà tặng duy nhất</div>
+    <div class="six"><span class="n">6</span><span class="u"><b>THÁNG</b><span>MIỄN PHÍ</span></span></div>
+    <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z"/></svg>GEMINI PRO</div>
+    <p class="free">Gói Google One · chỉ 1 người trúng</p>
+    <div class="value"><div class="k">Trị giá</div><b id="prizeVal">2.934.000 ₫</b><small>6 tháng × 489.000 ₫/tháng</small></div>
+    <p class="draw">Bốc thăm công khai ngày 9/12<br><span id="count" class="count" role="timer"></span></p>
+  </div>
 </section>
 
 <section class="card">
@@ -106,6 +127,126 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
   cta.textContent = 'Mở trang ghi nhận lượt rủ & xem vé';
   cta.removeAttribute('aria-disabled');
 }
+</script>
+<script>
+// Hiệu ứng thẻ quà tặng: tia sáng quay, pháo giấy, ngôi sao lấp lánh, vé trôi (canvas). Tắt khi ngoài màn hình / tab ẩn / người dùng giảm chuyển động.
+(function () {
+  var card = document.getElementById('prize'), cv = document.getElementById('prizeFx');
+  if (!card || !cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RED = '#ee1c25', DEEP = '#b3141b';
+  var W = 0, H = 0, raf = 0, shown = false, last = 0, clock = 0;
+  var confetti = [], sparks = [], tickets = [];
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var COLORS = ['#ffffff', '#ffd6d8', '#ffffff', '#8f0f15', '#ffe9ea'];
+
+  function seed() {
+    confetti = []; sparks = []; tickets = [];
+    var n = Math.max(24, Math.round(W / 11));
+    for (var i = 0; i < n; i++) confetti.push({ x: rnd(0, W), y: rnd(0, H), w: rnd(5, 9), h: rnd(9, 15), r: rnd(0, 6.28), vr: rnd(-2.2, 2.2), vy: rnd(18, 48), sw: rnd(.6, 1.6), ph: rnd(0, 6.28), c: COLORS[i % COLORS.length] });
+    for (var j = 0; j < 14; j++) sparks.push({ x: rnd(0, W), y: rnd(0, H), s: rnd(6, 13), ph: rnd(0, 6.28), sp: rnd(1.4, 3) });
+    for (var k = 0; k < 5; k++) tickets.push({ x: (k % 2 ? rnd(.78, .94) : rnd(.06, .22)) * W, y: rnd(0, H), vy: -rnd(12, 24), r: rnd(-.5, .5), vr: rnd(-.4, .4), ph: rnd(0, 6.28) });
+  }
+
+  function resize() {
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+    if (reduce || !shown) draw(0);
+  }
+
+  function star(x, y, r) {
+    ctx.beginPath(); ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
+    ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill();
+  }
+
+  function draw(dt) {
+    clock += dt;
+    var t = clock;
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H * .3, R = Math.max(W, H) * 1.1, N = 18, rot = t * .12;
+    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    for (var i = 0; i < N; i++) {
+      var a0 = rot + i * 2 * Math.PI / N;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a0 + Math.PI / N); ctx.closePath(); ctx.fill();
+    }
+    var pulse = 1 + .03 * Math.sin(t * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.arc(cx, cy, 112 * pulse, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.setLineDash([1, 13]);
+    ctx.lineDashOffset = -t * 14; ctx.beginPath(); ctx.arc(cx, cy, 142, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+
+    var c, p;
+    for (i = 0; i < sparks.length; i++) {
+      p = sparks[i]; ctx.fillStyle = 'rgba(255,255,255,' + (.35 + .5 * Math.abs(Math.sin(t * p.sp + p.ph))) + ')';
+      star(p.x, p.y, p.s * (.45 + .55 * Math.abs(Math.sin(t * p.sp + p.ph))));
+    }
+    for (i = 0; i < confetti.length; i++) {
+      c = confetti[i]; c.y += c.vy * dt; c.r += c.vr * dt; c.x += Math.sin(t * c.sw + c.ph) * .5;
+      if (c.y > H + 16) { c.y = -16; c.x = rnd(0, W); }
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r); ctx.scale(1, Math.abs(Math.cos(c.r * .8)) * .8 + .2);
+      ctx.fillStyle = c.c; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore();
+    }
+    ctx.font = '800 12px "Be Vietnam Pro", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (i = 0; i < tickets.length; i++) {
+      p = tickets[i]; p.y += p.vy * dt; p.r += p.vr * dt * .3; p.x += Math.sin(t * .9 + p.ph) * .25;
+      if (p.y < -30) p.y = H + 30;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r + Math.sin(t + p.ph) * .12);
+      ctx.fillStyle = '#fff'; ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-24, -13, 48, 26, 6); else ctx.rect(-24, -13, 48, 26);
+      ctx.fill();
+      ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(-24, 0, 4.5, 0, 6.2832); ctx.arc(24, 0, 4.5, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = DEEP; ctx.fillText('VÉ', 0, 1);
+      ctx.restore();
+    }
+  }
+
+  function loop(now) {
+    raf = 0;
+    if (!shown || document.hidden) { last = 0; return; }
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    draw(dt);
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!reduce && shown && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(loop); } }
+
+  var counted = false, val = document.getElementById('prizeVal'), TARGET = 2934000;
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; };
+  function countUp() {
+    if (counted || !val) return; counted = true;
+    if (reduce) { val.textContent = fmt(TARGET); return; }
+    var t0 = 0;
+    (function step(now) {
+      if (!t0) t0 = now;
+      var k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+      val.textContent = fmt(Math.round(TARGET * e / 1000) * 1000);
+      if (k < 1) requestAnimationFrame(step); else val.textContent = fmt(TARGET);
+    })(performance.now());
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { shown = es[0].isIntersecting; if (shown) { countUp(); start(); } }, { threshold: .15 }).observe(card);
+  } else { shown = true; countUp(); start(); }
+  document.addEventListener('visibilitychange', start);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(card); else { window.addEventListener('resize', resize); }
+  resize();
+
+  // Đếm ngược tới hết ngày 8/12 (đóng nhận lượt rủ)
+  var CLOSE = new Date('2026-12-09T00:00:00+07:00').getTime(), cd = document.getElementById('count');
+  function tick() {
+    if (!cd) return;
+    var ms = CLOSE - Date.now();
+    if (ms <= 0) { cd.textContent = 'Đã đóng nhận lượt rủ'; return; }
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    cd.textContent = 'Còn ' + d + ' ngày ' + h + ' giờ ' + m + ' phút nữa là đóng';
+  }
+  tick(); setInterval(tick, 30000);
+})();
 </script>
 </body>
 </html>
