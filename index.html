@@ -77,20 +77,6 @@ button:disabled{opacity:.55;cursor:default}
 footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.six .n{font-size:72px;text-shadow:0 4px 0 var(--red-deep)}.six .u b{font-size:22px}.six .u span{font-size:11px}.gem{font-size:17px;padding:6px 16px;margin:8px 0 10px;box-shadow:0 4px 0 var(--red-deep)}.gem svg{width:19px;height:19px}.value{padding:4px 16px;margin-bottom:8px}.value b{font-size:28px}.prize-in{padding:12px 10px}.prize .eyebrow{display:none}.draw{font-size:13px}.count{margin-top:5px}.sv{display:none}h1{font-size:17px}.logo{height:26px}.t{padding-left:10px}.wrap{padding-top:10px}.strip{margin:8px 0}.hint{font-size:12.5px}}
 @media(max-width:340px){.two{grid-template-columns:1fr}}
-
-.steps{list-style:none;margin:0 0 14px;padding:0}
-.steps li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:14.5px}
-.num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--red-deep);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-h2{font-size:17px;font-weight:800;margin:0 0 12px}
-.cta{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:12px}
-.cta.main{background:var(--red);color:#fff;font-size:18px}
-.cta.main:hover{background:var(--red-deep)}
-.cta.alt{background:#fff;color:var(--red-deep);border:2px solid var(--red-deep);margin-bottom:10px;font-size:15px}
-.cta.alt:hover{background:var(--tint)}
-.cta[aria-disabled=true]{background:#c9c5c6;color:#fff;pointer-events:none}
-.fine{font-size:12px;color:var(--muted);margin:10px 0 0}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{background:var(--tint);color:var(--red-deep);font-weight:700;font-size:12.5px;border-radius:100px;padding:4px 11px}
 </style>
 </head>
 <body>
@@ -98,8 +84,9 @@ h2{font-size:17px;font-weight:800;margin:0 0 12px}
 <header class="top">
   <img class="logo" src="logo-orion.png" alt="Orion">
   <div class="t"><div class="eyebrow">SLIM WORK Campaign</div><h1>Rủ đồng đội <span>Rinh quà</span></h1></div>
+  <a class="sv" href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">Làm khảo sát →</a>
 </header>
-<div class="strip pills" style="padding:7px 10px"><span class="pill">Hết 6/12: giờ vàng ×2 vé</span><span class="pill">Hết 8/12: đóng nhận lượt rủ (23:59)</span><span class="pill">Ngày 9/12: bốc thăm công khai</span></div>
+<div id="banner" class="strip" role="status" aria-live="polite">Đang tải thông tin chương trình…</div>
 <main class="grid">
 <section class="card prize" id="prize">
   <canvas id="prizeFx" aria-hidden="true"></canvas>
@@ -112,29 +99,201 @@ h2{font-size:17px;font-weight:800;margin:0 0 12px}
     <span id="count" class="count" role="timer"></span>
   </div>
 </section>
+
 <section class="card panel">
-  <h2>Tham gia thế nào</h2>
-  <ol class="steps">
-    <li><span class="num">1</span><span><b>Làm khảo sát</b> của công ty: làm xong là tự có <b>1 vé</b>, không cần gửi gì thêm.</span></li>
-    <li><span class="num">2</span><span><b>Rủ đồng nghiệp</b> chưa làm khảo sát. Vé không giới hạn.</span></li>
-    <li><span class="num">3</span><span><b>Ghi nhận lượt rủ</b> khi họ làm xong: bạn <b>+1 vé</b> (×2 nếu trước hết 6/12). Tra số vé ngay trên trang đó.</span></li>
-  </ol>
-  <a class="cta alt" href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">Bước 1: Làm khảo sát</a>
-  <a id="cta" class="cta main" href="#" aria-disabled="true">Trang ghi nhận lượt rủ sắp mở</a>
-  <p class="fine">Khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên chỉ dùng để xác minh và trao quà.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-t="send" class="on" aria-selected="true">Ghi nhận</button>
+    <button type="button" role="tab" data-t="mine" aria-selected="false">Vé của tôi</button>
+    <button type="button" role="tab" data-t="rules" aria-selected="false">Thể lệ</button>
+  </div>
+
+  <div id="t-send" class="tp">
+    <p class="hint">Làm khảo sát xong là tự có 1 vé. Mỗi đồng nghiệp bạn rủ làm khảo sát: <b>bạn +1 vé</b> (×2 nếu ghi nhận trước hết 6/12).</p>
+    <form id="form">
+      <div class="two">
+        <div><label for="a">Người rủ (bạn)</label><input id="a" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" required></div>
+        <div><label for="b">Người được rủ</label><input id="b" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" required></div>
+      </div>
+      <label class="file" for="file"><span id="fileName">📷 Đính kèm ảnh xác nhận (không bắt buộc)</span></label>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <button id="send" class="go">Ghi nhận &amp; nhận vé</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="hint" style="margin:8px 0 0">Gửi là bạn xác nhận người được rủ đồng ý dùng mã nhân viên của họ.</p>
+  </div>
+
+  <div id="t-mine" class="tp" hidden>
+    <p class="hint">Nhập mã nhân viên để xem số vé hiện có.</p>
+    <form id="mineForm" class="row">
+      <input id="mineId" inputmode="numeric" maxlength="16" placeholder="Mã nhân viên" aria-label="Mã nhân viên">
+      <button id="mine" class="go sm">Xem vé</button>
+    </form>
+    <p id="mineStatus" class="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="t-rules" class="tp" hidden>
+    <ul class="rules">
+      <li><b>Vé khảo sát:</b> mỗi mã nhân viên đã làm khảo sát = 1 vé, tự động.</li>
+      <li><b>Vé rủ:</b> mỗi đồng nghiệp bạn rủ làm khảo sát = +1 vé; ghi nhận trước hết 6/12 = +2 vé. Mỗi người chỉ được ghi nhận là người được rủ một lần. Không giới hạn số vé.</li>
+      <li><b>Quà:</b> 6 tháng Gemini Pro (Google One), trị giá 2.934.000 ₫ (6 × 489.000 ₫/tháng). Chỉ có một phần quà.</li>
+      <li><b>Lịch:</b> nhận lượt rủ đến hết 8/12, bốc thăm công khai 9/12. Ban tổ chức kiểm tra mẫu; gian lận bị loại và vé bị hủy. Số vé là tạm tính.</li>
+      <li><b>Riêng tư:</b> khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên (và ảnh nếu bạn gửi) chỉ dùng để xác minh và trao quà, được xóa sau thời hạn công ty phê duyệt.</li>
+    </ul>
+  </div>
+
+  <div id="shareRow" class="share" hidden>
+    <button id="copy" type="button" class="alt">📋 Sao chép lời rủ gửi đồng nghiệp</button>
+    <p id="copyStatus" class="hint" role="status" aria-live="polite"></p>
+  </div>
 </section>
 </main>
 <footer>SLIM WORK Campaign</footer>
 </div>
 <script>
-// Dán link /exec của web app Apps Script đã deploy (bắt buộc bắt đầu bằng https://script.google.com/).
-const APP_URL = 'https://script.google.com/macros/s/AKfycbxevSpOfZguow8fjHt4lyAqJURARuvlHw_JYhUmLZLwHIK96uAByiCubSWjVL3tYT28/exec';
-const cta = document.getElementById('cta');
-if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
-  cta.href = APP_URL;
-  cta.textContent = 'Ghi nhận lượt rủ & xem vé';
-  cta.removeAttribute('aria-disabled');
+// Web app Apps Script đóng vai backend JSON (Execute as: owner, truy cập: Bất kỳ ai). Trang này không rời gift.csrslimwork.ap.vn.
+const API = 'https://script.google.com/macros/s/AKfycbxevSpOfZguow8fjHt4lyAqJURARuvlHw_JYhUmLZLwHIK96uAByiCubSWjVL3tYT28/exec';
+const $ = id => document.getElementById(id);
+let isOpen = true;
+
+function norm(v) {
+  const s = String(v || '').trim().replace(/^300\s*-\s*/, '');
+  if (!/^\d{5,12}$/.test(s)) return null;
+  return s.replace(/^0+/, '') || null;
 }
+function say(el, text, cls) { $(el).textContent = text; $(el).className = 'status ' + (cls || ''); }
+async function call(url, opt) {
+  let r, j;
+  try { r = await fetch(url, opt); j = await r.json(); } catch (e) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
+  if (!j.ok) throw Error(j.error || 'Có lỗi xảy ra. Thử lại sau.');
+  return j.data;
+}
+const getStatusApi = id => call(API + '?action=status' + (id ? '&id=' + encodeURIComponent(id) : ''));
+const submitApi = d => call(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'submit' }, d)) }); // không đặt Content-Type để tránh preflight CORS
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  document.querySelectorAll('.tp').forEach(p => { p.hidden = p.id !== 't-' + b.dataset.t; });
+}));
+
+const REF = norm(new URLSearchParams(location.search).get('ref')) || '';  // ID người rủ lấy từ link ?ref=
+if (REF) { $('a').value = REF; $('b').focus(); }
+
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0];
+  $('fileName').textContent = f ? '📷 ' + f.name : '📷 Đính kèm ảnh xác nhận (không bắt buộc)';
+});
+
+function showBanner(s) {
+  const b = $('banner');
+  isOpen = s.open;
+  const stats = 'Đã có ' + s.total + ' vé từ ' + s.people + ' người';
+  if (!s.open) {
+    b.className = 'strip closed';
+    b.textContent = 'Đã đóng nhận lượt rủ · bốc thăm công khai 9/12 · ' + stats;
+    $('send').disabled = true;
+  } else if (s.gold) {
+    b.className = 'strip gold';
+    b.textContent = '⚡ Giờ vàng: ghi nhận trước hết 6/12 được ×2 vé · ' + stats;
+  } else {
+    b.className = 'strip';
+    b.textContent = 'Nhận lượt rủ đến hết 8/12 · ' + stats;
+  }
+}
+
+function loadStatus() {
+  getStatusApi().then(showBanner)
+    .catch(() => { $('banner').textContent = 'Không tải được thông tin chương trình. Bạn vẫn có thể gửi lượt rủ.'; });
+}
+loadStatus();
+
+async function compress(f) {
+  if (f.size > 15000000) throw Error('Ảnh gốc tối đa 15 MB.');
+  const u = URL.createObjectURL(f);
+  try {
+    const im = new Image();
+    im.src = u;
+    await im.decode();
+    const scale = Math.min(1, 1600 / Math.max(im.width, im.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.width * scale));
+    c.height = Math.max(1, Math.round(im.height * scale));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(im, 0, 0, c.width, c.height);
+    let data = c.toDataURL('image/jpeg', .85);
+    if (data.length > 2600000) data = c.toDataURL('image/jpeg', .60);
+    if (data.length > 2600000) throw Error('Ảnh quá lớn. Vui lòng chọn ảnh nhỏ hơn.');
+    return data.split(',')[1];
+  } finally { URL.revokeObjectURL(u); }
+}
+
+let shareText = '';
+function showShare(id) {
+  const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(id);
+  shareText = 'Mình vừa làm khảo sát SLIM WORK Campaign. Bạn làm khảo sát tại https://csrslimwork.ap.vn/ rồi ghi nhận mình là người rủ tại đây, bạn có vé bốc thăm 6 tháng Gemini Pro (khảo sát xong là có vé), mình được thêm vé nhé: ' + link;
+  $('shareRow').hidden = false;
+  $('copyStatus').textContent = '';
+}
+async function copyText(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (e) { /* dùng cách dự phòng */ }
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+$('copy').addEventListener('click', async () => {
+  $('copyStatus').textContent = (await copyText(shareText)) ? 'Đã sao chép. Dán vào Zalo hoặc tin nhắn nhé.' : 'Chưa tự sao chép được. Hãy chụp màn hình hoặc nhờ ban tổ chức gửi link.';
+});
+
+$('mineForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = norm($('mineId').value);
+  if (!id) { say('mineStatus', 'Mã nhân viên gồm 5–12 chữ số.', 'error'); return; }
+  say('mineStatus', 'Đang tra…', '');
+  getStatusApi(id).then(s => {
+    const pct = s.total ? (s.mine / s.total * 100).toFixed(1) : '0';
+    if (!s.survey) {
+      say('mineStatus', 'Chưa thấy mã ' + id + ' trong danh sách đã làm khảo sát' + (s.referral ? ', nhưng có ' + s.referral + ' vé từ lượt rủ' : '') + '. Làm khảo sát tại https://csrslimwork.ap.vn/ để nhận vé (có thể mất vài phút để cập nhật).', 'error');
+    } else {
+      say('mineStatus', 'Mã ' + id + ' có ' + s.mine + ' vé: ' + s.survey + ' vé làm khảo sát + ' + s.referral + ' vé từ lượt rủ. Tổng ' + s.total + ' vé (' + pct + '%). Số vé là tạm tính.', 'success');
+      showShare(id);
+    }
+    showBanner(s);
+  }).catch(err => say('mineStatus', err.message || 'Không tra được. Thử lại sau.', 'error'));
+});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = norm($('a').value), b = norm($('b').value);
+  if (!a || !b) { say('status', 'Nhập đủ hai mã nhân viên (5–12 chữ số).', 'error'); return; }
+  if (a === b) { say('status', 'Không thể tự giới thiệu chính mình.', 'error'); return; }
+  if (!isOpen) { say('status', 'Đã đóng nhận lượt rủ.', 'error'); return; }
+  $('send').disabled = true;
+  say('status', 'Đang xử lý…', '');
+  try {
+    const f = $('file').files[0];
+    const base64 = f ? await compress(f) : '';
+    say('status', 'Đang gửi…', '');
+    submitApi(base64 ? { a: a, b: b, mime: 'image/jpeg', base64: base64 } : { a: a, b: b }).then(r => {
+      say('status', 'Đã ghi nhận! Bạn nhận thêm ' + r.referrerTickets + ' vé' + (r.gold ? ' (giờ vàng ×2)' : '') + '. Mã hồ sơ: ' + r.id, 'success');
+      $('form').reset();
+      $('fileName').textContent = '📷 Đính kèm ảnh xác nhận (không bắt buộc)';
+      $('send').disabled = false;
+      showShare(a);
+      loadStatus();
+    }).catch(err => {
+      say('status', err.message || 'Không gửi được. Vui lòng thử lại.', 'error');
+      $('send').disabled = false;
+    });
+  } catch (err) {
+    say('status', err.message, 'error');
+    $('send').disabled = false;
+  }
+});
 </script>
 <script>
 // Hiệu ứng thẻ quà tặng: tia sáng quay, pháo giấy, ngôi sao lấp lánh, vé trôi (canvas). Tắt khi ngoài màn hình / tab ẩn / người dùng giảm chuyển động.
