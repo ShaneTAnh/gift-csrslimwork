@@ -9,122 +9,130 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Theme Orion Red (7. Motion/styles/orion-red/FRAME.md): nền trắng, một màu đỏ nhấn #EE1C25, không gradient */
-:root{--red:#ee1c25;--red-deep:#b3141b;--ink:#2b2b2e;--muted:#6a6a70;--soft:#faf6f5;--line:rgba(43,43,46,.14);--tint:rgba(238,28,37,.08)}
+/* Theme Orion Red: nền trắng, một màu đỏ nhấn #EE1C25, không gradient. Bố cục gọn để vừa một màn hình. */
+:root{--red:#ee1c25;--red-deep:#b3141b;--ink:#2b2b2e;--muted:#6a6a70;--soft:#faf6f5;--line:rgba(43,43,46,.14);--tint:rgba(238,28,37,.08);--ok:#0f7a42}
 *{box-sizing:border-box}
-body{margin:0;background:var(--soft);color:var(--ink);font:400 16px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:20px 16px 8px}
-.card{background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 10px 30px rgba(43,43,46,.08);padding:24px;margin-bottom:16px}
-.logo{display:block;width:180px;height:40px}
-.accent{width:96px;height:8px;border-radius:4px;background:var(--red);margin:18px 0 14px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep)}
-h1{font-size:36px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:8px 0 10px}
-h1 span{color:var(--red)}
-h2{font-size:18px;font-weight:800;margin:0 0 12px}
-p{margin:8px 0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--soft);color:var(--ink);font:400 15px/1.45 'Be Vietnam Pro',system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:12px 14px 6px}
 a{color:var(--red-deep);font-weight:700}
-.lead{color:var(--muted);font-size:17px}
-ol{list-style:none;margin:0;padding:0}
-ol li{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
-ol li:last-child{margin-bottom:0}
-.num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
-.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.pill{flex:0 0 auto;background:var(--tint);color:var(--red-deep);font-weight:700;font-size:14px;border-radius:100px;padding:4px 12px}
-.cta{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px;border-radius:16px}
-.cta:hover{background:var(--red-deep)}
-.cta.alt{background:#fff;color:var(--red-deep);border:2px solid var(--red-deep);margin-bottom:12px}
+.top{display:flex;align-items:center;gap:12px}
+.logo{display:block;height:30px;width:auto}
+.t{display:flex;flex-direction:column;line-height:1.15;padding-left:12px;border-left:3px solid var(--red)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-deep)}
+h1{font-size:20px;font-weight:800;margin:2px 0 0;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sv{margin-left:auto;white-space:nowrap;text-decoration:none;font-size:13px;border:2px solid var(--red-deep);border-radius:100px;padding:6px 14px}
+.sv:hover{background:var(--tint)}
+.strip{margin:10px 0;border-radius:14px;padding:7px 12px;font-size:13px;font-weight:600;background:#fff;border:2px solid var(--line)}
+.strip.gold{background:var(--tint);border-color:rgba(238,28,37,.3);color:var(--red-deep)}
+.strip.closed{background:#efeeee}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:stretch}
+.card{background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:0 8px 24px rgba(43,43,46,.08)}
+/* Quà tặng */
+.prize{position:relative;overflow:hidden;display:flex;background:var(--red);border-color:var(--red);color:#fff;text-align:center}
+.prize canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.prize-in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 14px}
+.prize .eyebrow{color:#fff;letter-spacing:.16em}
+.six{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 0;line-height:1}
+.six .n{font-size:112px;font-weight:800;letter-spacing:-.05em;text-shadow:0 6px 0 var(--red-deep)}
+.six .u{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px}
+.six .u b{font-size:32px;font-weight:800;letter-spacing:.02em;text-shadow:0 4px 0 var(--red-deep)}
+.six .u span{font-size:13px;font-weight:800;letter-spacing:.14em}
+.gem{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--red-deep);font-weight:800;font-size:23px;letter-spacing:.05em;padding:8px 22px;border-radius:100px;box-shadow:0 5px 0 var(--red-deep);margin:12px 0 14px}
+.gem svg{width:24px;height:24px;fill:var(--red);flex:0 0 auto}
+.value{background:rgba(120,10,16,.35);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:8px 22px;margin:0 0 12px}
+.value .k{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.value b{display:block;font-size:38px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.draw{font-size:14px;font-weight:700;margin:0}
+.count{display:inline-block;margin-top:7px;background:#fff;color:var(--red-deep);font-weight:800;font-size:13px;border-radius:100px;padding:4px 14px}
+/* Bảng thao tác */
+.panel{padding:14px 16px 16px;display:flex;flex-direction:column}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px 4px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font:700 13px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.hint b{color:var(--ink)}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+input:not([type=file]){width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px}
+input:focus{outline:3px solid var(--red);outline-offset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.file{display:block;text-align:center;border:2px dashed rgba(238,28,37,.4);border-radius:12px;padding:9px;margin:0 0 10px;color:var(--red-deep);font-weight:600;font-size:14px;cursor:pointer;background:var(--soft);overflow-wrap:anywhere}
+button.go{width:100%;background:var(--red);color:#fff;border:0;padding:13px;border-radius:14px;font:800 19px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+button.go:hover:not(:disabled){background:var(--red-deep)}
+button.go.sm{width:auto;padding:0 20px;font-size:16px}
+button.alt{width:100%;background:#fff;color:var(--red-deep);border:2px solid var(--red-deep);padding:9px;border-radius:12px;font:800 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+button.alt:hover{background:var(--tint)}
+button:disabled{opacity:.55;cursor:default}
+.status{font-size:14px;margin:8px 0 0;overflow-wrap:anywhere;min-height:1px}
+.error{color:var(--red-deep)}
+.success{color:var(--ok)}
+.share{margin-top:10px}
+.share .hint{margin:6px 0 0;text-align:center}
+.rules{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.rules li{margin:0 0 6px}
+.rules b{color:var(--ink)}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.six .n{font-size:72px;text-shadow:0 4px 0 var(--red-deep)}.six .u b{font-size:22px}.six .u span{font-size:11px}.gem{font-size:17px;padding:6px 16px;margin:8px 0 10px;box-shadow:0 4px 0 var(--red-deep)}.gem svg{width:19px;height:19px}.value{padding:4px 16px;margin-bottom:8px}.value b{font-size:28px}.prize-in{padding:12px 10px}.prize .eyebrow{display:none}.draw{font-size:13px}.count{margin-top:5px}.sv{display:none}h1{font-size:17px}.logo{height:26px}.t{padding-left:10px}.wrap{padding-top:10px}.strip{margin:8px 0}.hint{font-size:12.5px}}
+@media(max-width:340px){.two{grid-template-columns:1fr}}
+
+.steps{list-style:none;margin:0 0 14px;padding:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:14.5px}
+.num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--red-deep);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+h2{font-size:17px;font-weight:800;margin:0 0 12px}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:12px}
+.cta.main{background:var(--red);color:#fff;font-size:18px}
+.cta.main:hover{background:var(--red-deep)}
+.cta.alt{background:#fff;color:var(--red-deep);border:2px solid var(--red-deep);margin-bottom:10px;font-size:15px}
 .cta.alt:hover{background:var(--tint)}
 .cta[aria-disabled=true]{background:#c9c5c6;color:#fff;pointer-events:none}
-.hint{font-size:13px;color:var(--muted);text-align:center}
-ul{margin:0;padding-left:20px;color:var(--muted)}
-li{margin:6px 0}
-footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px}
-@media(max-width:480px){h1{font-size:32px}.card{padding:20px;border-radius:24px}}
-/* Quà tặng: thẻ đỏ Orion + canvas pháo giấy (không dùng gradient) */
-.prize{position:relative;overflow:hidden;background:var(--red);border-color:var(--red);color:#fff;padding:0;text-align:center}
-.prize canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
-.prize-in{position:relative;padding:26px 18px 24px}
-.prize .eyebrow{color:#fff;letter-spacing:.16em}
-.six{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 0;line-height:1}
-.six .n{font-size:132px;font-weight:800;letter-spacing:-.05em;text-shadow:0 7px 0 var(--red-deep)}
-.six .u{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px}
-.six .u b{font-size:36px;font-weight:800;letter-spacing:.02em;text-shadow:0 4px 0 var(--red-deep)}
-.six .u span{font-size:14px;font-weight:800;letter-spacing:.14em}
-.gem{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red-deep);font-weight:800;font-size:26px;letter-spacing:.05em;padding:10px 24px;border-radius:100px;box-shadow:0 6px 0 var(--red-deep);margin:14px 0 4px}
-.gem svg{width:28px;height:28px;fill:var(--red);flex:0 0 auto}
-.free{font-size:16px;font-weight:700;margin:14px 0 16px}
-.value{background:rgba(120,10,16,.35);border:2px solid rgba(255,255,255,.55);border-radius:20px;padding:14px 12px;margin:0 auto 16px;max-width:360px}
-.value .k{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.value b{display:block;font-size:42px;line-height:1.1;font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
-.value small{font-size:14px;font-weight:700}
-.draw{font-size:15px;font-weight:700;margin:0}
-.count{display:inline-block;margin-top:8px;background:#fff;color:var(--red-deep);font-weight:800;border-radius:100px;padding:5px 16px}
-@media(max-width:480px){.six .n{font-size:112px}.six .u b{font-size:30px}.value b{font-size:36px}.gem{font-size:22px;padding:9px 20px}}
+.fine{font-size:12px;color:var(--muted);margin:10px 0 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--tint);color:var(--red-deep);font-weight:700;font-size:12.5px;border-radius:100px;padding:4px 11px}
 </style>
 </head>
 <body>
-<main>
-<header class="card">
-  <img class="logo" src="logo-orion.png" width="180" height="40" alt="Orion">
-  <div class="accent"></div>
-  <div class="eyebrow">ONE TEAM • ONE WINNER</div>
-  <h1>Rủ đồng đội<br><span>Rinh quà</span></h1>
-  <p class="lead">Làm khảo sát = 1 vé, tự động tính. Rủ đồng nghiệp làm khảo sát = thêm vé cho người rủ. Vé không giới hạn: vé càng nhiều, cơ hội càng cao.</p>
+<div class="wrap">
+<header class="top">
+  <img class="logo" src="logo-orion.png" alt="Orion">
+  <div class="t"><div class="eyebrow">ONE TEAM • ONE WINNER</div><h1>Rủ đồng đội <span>Rinh quà</span></h1></div>
 </header>
-
+<div class="strip pills" style="padding:7px 10px"><span class="pill">Hết 6/12: giờ vàng ×2 vé</span><span class="pill">Hết 8/12: đóng nhận lượt rủ (23:59)</span><span class="pill">Ngày 9/12: bốc thăm công khai</span></div>
+<main class="grid">
 <section class="card prize" id="prize">
   <canvas id="prizeFx" aria-hidden="true"></canvas>
   <div class="prize-in">
     <div class="eyebrow">Quà tặng duy nhất</div>
     <div class="six"><span class="n">6</span><span class="u"><b>THÁNG</b><span>MIỄN PHÍ</span></span></div>
     <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z"/></svg>GEMINI PRO</div>
-    <p class="free">Gói Google One · chỉ 1 người trúng</p>
-    <div class="value"><div class="k">Trị giá</div><b id="prizeVal">2.934.000 ₫</b><small>6 tháng × 489.000 ₫/tháng</small></div>
-    <p class="draw">Bốc thăm công khai ngày 9/12<br><span id="count" class="count" role="timer"></span></p>
+    <div class="value"><span class="k">Trị giá</span><b id="prizeVal">2.934.000 ₫</b></div>
+    <p class="draw">Bốc thăm công khai ngày 9/12</p>
+    <span id="count" class="count" role="timer"></span>
   </div>
 </section>
-
-<section class="card">
+<section class="card panel">
   <h2>Tham gia thế nào</h2>
-  <ol>
-    <li><span class="num">1</span><span>Làm khảo sát của công ty tại <a href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">csrslimwork.ap.vn</a>. Làm xong là bạn tự có 1 vé, không cần gửi gì thêm.</span></li>
-    <li><span class="num">2</span><span>Rủ đồng nghiệp chưa làm khảo sát: gửi họ link rủ có sẵn mã nhân viên của bạn.</span></li>
-    <li><span class="num">3</span><span>Khi đồng nghiệp làm xong, ghi nhận lượt rủ tại trang ghi nhận: bạn nhận thêm vé, nhân đôi nếu ghi nhận trước hết 6/12.</span></li>
-    <li><span class="num">4</span><span>Nhập mã nhân viên ở mục Vé của tôi để xem tổng số vé.</span></li>
+  <ol class="steps">
+    <li><span class="num">1</span><span><b>Làm khảo sát</b> của công ty: làm xong là tự có <b>1 vé</b>, không cần gửi gì thêm.</span></li>
+    <li><span class="num">2</span><span><b>Rủ đồng nghiệp</b> chưa làm khảo sát. Vé không giới hạn.</span></li>
+    <li><span class="num">3</span><span><b>Ghi nhận lượt rủ</b> khi họ làm xong: bạn <b>+1 vé</b> (×2 nếu trước hết 6/12). Tra số vé ngay trên trang đó.</span></li>
   </ol>
-</section>
-
-<section class="card">
-  <h2>Lịch</h2>
-  <div class="row"><span class="pill">Hết 6/12</span><span>Giờ vàng: vé nhân đôi</span></div>
-  <div class="row"><span class="pill">Hết 8/12</span><span>Khảo sát và nhận hồ sơ kết thúc (23:59)</span></div>
-  <div class="row"><span class="pill">Ngày 9/12</span><span>Bốc thăm công khai</span></div>
-</section>
-
-<section class="card">
   <a class="cta alt" href="https://csrslimwork.ap.vn/" target="_blank" rel="noopener">Bước 1: Làm khảo sát</a>
-  <a id="cta" class="cta" href="#" aria-disabled="true">Trang ghi nhận lượt rủ sắp mở</a>
-  <p class="hint">Trang ghi nhận lượt rủ chạy trên Google Apps Script và có thể yêu cầu đăng nhập Google.</p>
-</section>
-
-<section class="card">
-  <h2>Quyền riêng tư</h2>
-  <ul>
-    <li>Hệ thống này không lưu câu trả lời khảo sát của bạn.</li>
-    <li>Mã nhân viên (và ảnh nếu bạn tự gửi) chỉ dùng để xác minh và trao quà, và được xóa sau thời hạn công ty phê duyệt.</li>
-    <li>Ban tổ chức kiểm tra mẫu; lượt rủ gian lận bị loại và vé tương ứng bị hủy.</li>
-  </ul>
+  <a id="cta" class="cta main" href="#" aria-disabled="true">Trang ghi nhận lượt rủ sắp mở</a>
+  <p class="fine">Khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên chỉ dùng để xác minh và trao quà.</p>
 </section>
 </main>
 <footer>ONE TEAM • ONE VOICE • ONE CHANGE</footer>
+</div>
 <script>
-// Dán link /exec của web app Apps Script đã deploy cho nhân viên (bắt buộc bắt đầu bằng https://script.google.com/).
+// Dán link /exec của web app Apps Script đã deploy (bắt buộc bắt đầu bằng https://script.google.com/).
 const APP_URL = '';
 const cta = document.getElementById('cta');
 if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
   cta.href = APP_URL;
-  cta.textContent = 'Mở trang ghi nhận lượt rủ & xem vé';
+  cta.textContent = 'Ghi nhận lượt rủ & xem vé';
   cta.removeAttribute('aria-disabled');
 }
 </script>
@@ -136,7 +144,7 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RED = '#ee1c25', DEEP = '#b3141b';
-  var W = 0, H = 0, raf = 0, shown = false, last = 0, clock = 0;
+  var W = 0, H = 0, CY = 0, raf = 0, shown = false, last = 0, clock = 0;
   var confetti = [], sparks = [], tickets = [];
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var COLORS = ['#ffffff', '#ffd6d8', '#ffffff', '#8f0f15', '#ffe9ea'];
@@ -146,7 +154,7 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
     var n = Math.max(24, Math.round(W / 11));
     for (var i = 0; i < n; i++) confetti.push({ x: rnd(0, W), y: rnd(0, H), w: rnd(5, 9), h: rnd(9, 15), r: rnd(0, 6.28), vr: rnd(-2.2, 2.2), vy: rnd(18, 48), sw: rnd(.6, 1.6), ph: rnd(0, 6.28), c: COLORS[i % COLORS.length] });
     for (var j = 0; j < 14; j++) sparks.push({ x: rnd(0, W), y: rnd(0, H), s: rnd(6, 13), ph: rnd(0, 6.28), sp: rnd(1.4, 3) });
-    for (var k = 0; k < 5; k++) tickets.push({ x: (k % 2 ? rnd(.78, .94) : rnd(.06, .22)) * W, y: rnd(0, H), vy: -rnd(12, 24), r: rnd(-.5, .5), vr: rnd(-.4, .4), ph: rnd(0, 6.28) });
+    for (var k = 0; k < 5; k++) tickets.push({ x: (k % 2 ? rnd(.86, .95) : rnd(.05, .14)) * W, y: rnd(0, H), vy: -rnd(12, 24), r: rnd(-.5, .5), vr: rnd(-.4, .4), ph: rnd(0, 6.28) });
   }
 
   function resize() {
@@ -156,6 +164,7 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var six = card.querySelector('.six'); CY = six ? six.offsetTop + six.offsetHeight / 2 : H * .3;
     seed();
     if (reduce || !shown) draw(0);
   }
@@ -170,16 +179,16 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
     clock += dt;
     var t = clock;
     ctx.clearRect(0, 0, W, H);
-    var cx = W / 2, cy = H * .3, R = Math.max(W, H) * 1.1, N = 18, rot = t * .12;
+    var cx = W / 2, cy = CY || H * .3, R = Math.max(W, H) * 1.1, N = 18, rot = t * .12;
     ctx.fillStyle = 'rgba(255,255,255,.10)';
     for (var i = 0; i < N; i++) {
       var a0 = rot + i * 2 * Math.PI / N;
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a0 + Math.PI / N); ctx.closePath(); ctx.fill();
     }
     var pulse = 1 + .03 * Math.sin(t * 2);
-    ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.arc(cx, cy, 112 * pulse, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.arc(cx, cy, Math.min(112, W * .3) * pulse, 0, 6.2832); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.setLineDash([1, 13]);
-    ctx.lineDashOffset = -t * 14; ctx.beginPath(); ctx.arc(cx, cy, 142, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineDashOffset = -t * 14; ctx.beginPath(); ctx.arc(cx, cy, Math.min(142, W * .39), 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
 
     var c, p;
     for (i = 0; i < sparks.length; i++) {
@@ -197,6 +206,7 @@ if (/^https:\/\/script\.google\.com\//.test(APP_URL)) {
       p = tickets[i]; p.y += p.vy * dt; p.r += p.vr * dt * .3; p.x += Math.sin(t * .9 + p.ph) * .25;
       if (p.y < -30) p.y = H + 30;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r + Math.sin(t + p.ph) * .12);
+      var sc = W < 500 ? .8 : 1; ctx.scale(sc, sc);
       ctx.fillStyle = '#fff'; ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(-24, -13, 48, 26, 6); else ctx.rect(-24, -13, 48, 26);
       ctx.fill();
