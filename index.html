@@ -70,6 +70,22 @@ button:disabled{opacity:.55;cursor:default}
 .success{color:var(--ok)}
 .share{margin-top:10px}
 .share .hint{margin:6px 0 0;text-align:center}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.how div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 6px 8px;text-align:center}
+.how b{display:block;font-size:22px;line-height:1.1;font-weight:800;color:var(--red);letter-spacing:-.01em}
+.how span{display:block;font-size:11.5px;line-height:1.3;color:var(--muted);margin-top:3px}
+.how .bonus{background:var(--tint);border-color:rgba(238,28,37,.3)}
+.how .bonus b{color:var(--red-deep)}
+.idnote{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+.idnote b{color:var(--ink)}
+.confirm{margin:10px 0 8px;padding:8px 12px;background:var(--tint);border:2px solid rgba(238,28,37,.3);border-left:6px solid var(--red);border-radius:12px;font-size:13px;font-weight:700;color:var(--red-deep);line-height:1.4}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px;color:var(--muted)}
+.steps li{display:flex;gap:9px;align-items:flex-start;margin:0}
+.steps i{flex:0 0 20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 'Be Vietnam Pro',system-ui,sans-serif;font-style:normal;color:#fff;margin-top:1px}
+.steps .y i{background:var(--ok)}
+.steps .w i{background:#c77700}
+.steps .n i{background:var(--red)}
+.steps b{color:var(--ink)}
 .rules{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
 .rules li{margin:0 0 6px}
 .rules b{color:var(--ink)}
@@ -107,21 +123,27 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
   </div>
 
   <div id="t-send" class="tp">
-    <p class="hint">Làm khảo sát xong là tự có 1 vé. Mỗi đồng nghiệp bạn rủ làm khảo sát: <b>bạn +1 vé</b> (×2 nếu ghi nhận trước hết 6/12). Ghi mã dạng 2xxxxxx, <b>không cần 300-</b>.</p>
+    <div class="how">
+      <div><b>1 vé</b><span>Làm khảo sát xong là tự có</span></div>
+      <div><b>+1 vé</b><span>Mỗi đồng nghiệp bạn rủ làm khảo sát</span></div>
+      <div class="bonus"><b>×2</b><span>Nếu ghi nhận trước hết 6/12</span></div>
+    </div>
     <form id="form">
       <div class="two">
         <div><label for="a">Người rủ (bạn)</label><input id="a" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
         <div><label for="b">Người được rủ</label><input id="b" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
       </div>
+      <p class="idnote">Ghi mã dạng <b>2xxxxxx</b>, không cần ghi 300-.</p>
       <label class="file" for="file"><span id="fileName">📷 Đính kèm ảnh xác nhận (không bắt buộc)</span></label>
       <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
       <button id="send" class="go">Ghi nhận &amp; nhận vé</button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </form>
-    <p class="hint" style="margin:8px 0 4px">Gửi là bạn xác nhận người được rủ đồng ý dùng mã nhân viên của họ.</p>
-    <ul class="rules">
-      <li>Không cần đính kèm ảnh xác nhận. Khi cả 2 mã đều đã làm khảo sát, lượt rủ được ghi nhận: người rủ +1 vé (×2 nếu trước hết 6/12), người được rủ vẫn giữ vé khảo sát của mình.</li>
-      <li>Nếu 1 trong 2 mã chưa làm khảo sát, hệ thống sẽ cảnh báo và chưa ghi nhận. Hãy làm khảo sát rồi gửi lại sau vài phút. Khai báo chưa đúng sẽ bị loại và mất vé khi rà soát.</li>
+    <p class="confirm">Khi bấm gửi, bạn xác nhận người được rủ đã đồng ý cho bạn dùng mã nhân viên của họ.</p>
+    <ul class="steps">
+      <li class="y"><i aria-hidden="true">✓</i><span><b>Chỉ cần cả 2 người đã làm khảo sát</b> là bạn được cộng vé ngay, không cần ảnh.</span></li>
+      <li class="w"><i aria-hidden="true">!</i><span>Nếu một trong hai chưa làm, web sẽ báo để bạn <b>làm khảo sát rồi gửi lại</b> sau vài phút.</span></li>
+      <li class="n"><i aria-hidden="true">✕</i><span>Khai sai thông tin sẽ <b>bị loại và mất vé</b> khi rà soát.</span></li>
     </ul>
   </div>
 
