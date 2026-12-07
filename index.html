@@ -70,12 +70,10 @@ button:disabled{opacity:.55;cursor:default}
 .success{color:var(--ok)}
 .share{margin-top:10px}
 .share .hint{margin:6px 0 0;text-align:center}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .how div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 6px 8px;text-align:center}
 .how b{display:block;font-size:22px;line-height:1.1;font-weight:800;color:var(--red);letter-spacing:-.01em}
 .how span{display:block;font-size:11.5px;line-height:1.3;color:var(--muted);margin-top:3px}
-.how .bonus{background:var(--tint);border-color:rgba(238,28,37,.3)}
-.how .bonus b{color:var(--red-deep)}
 .idnote{font-size:12px;color:var(--muted);margin:-4px 0 8px}
 .idnote b{color:var(--ink)}
 .confirm{margin:10px 0 8px;padding:8px 12px;background:var(--tint);border:2px solid rgba(238,28,37,.3);border-left:6px solid var(--red);border-radius:12px;font-size:13px;font-weight:700;color:var(--red-deep);line-height:1.4}
@@ -126,7 +124,6 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
     <div class="how">
       <div><b>1 vé</b><span>Làm khảo sát xong là tự có</span></div>
       <div><b>+1 vé</b><span>Mỗi đồng nghiệp bạn rủ làm khảo sát</span></div>
-      <div class="bonus"><b>×2</b><span>Nếu ghi nhận trước hết 6/12</span></div>
     </div>
     <form id="form">
       <div class="two">
@@ -159,7 +156,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
   <div id="t-rules" class="tp" hidden>
     <ul class="rules">
       <li><b>Vé khảo sát:</b> mỗi mã nhân viên đã làm khảo sát = 1 vé, tự động.</li>
-      <li><b>Vé rủ:</b> mỗi đồng nghiệp bạn rủ làm khảo sát = +1 vé; ghi nhận trước hết 6/12 = +2 vé. Cả người rủ và người được rủ đều phải đã làm khảo sát. Mỗi người chỉ được ghi nhận là người được rủ một lần. Không giới hạn số vé.</li>
+      <li><b>Vé rủ:</b> mỗi đồng nghiệp bạn rủ làm khảo sát = +1 vé; lượt ghi nhận trước hết 6/12 đã được tính 2 vé. Cả người rủ và người được rủ đều phải đã làm khảo sát. Mỗi người chỉ được ghi nhận là người được rủ một lần. Không giới hạn số vé.</li>
       <li><b>Quà:</b> 6 tháng gói Google AI Pro (5 TB): ứng dụng Gemini hạn mức cao gấp 4 lần, Google Flow, Gemini Notebook, Google AI Studio, Antigravity, bộ nhớ 5 TB và các lợi ích khác của gói. Chỉ có một phần quà.</li>
       <li><b>Lịch:</b> nhận lượt rủ đến hết 8/12, quay số công khai 9/12. Ban tổ chức kiểm tra mẫu; gian lận bị loại và vé bị hủy. Số vé là tạm tính.</li>
       <li><b>Riêng tư:</b> khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên (và ảnh nếu bạn gửi) chỉ dùng để xác minh và trao quà, được xóa sau thời hạn công ty phê duyệt.</li>
