@@ -84,6 +84,43 @@ button:disabled{opacity:.55;cursor:default}
 .steps .w i{background:#c77700}
 .steps .n i{background:var(--red)}
 .steps b{color:var(--ink)}
+.live{text-align:center}
+.live-title{margin:4px 0 10px;font-weight:800;font-size:17px;color:var(--red-deep)}
+.live-box{background:var(--red);border-radius:20px;padding:22px 12px;color:#fff;margin-bottom:12px;box-shadow:0 6px 0 var(--red-deep)}
+.live-box .clock{display:block;font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere}
+.live-box.win{background:#1673c9;box-shadow:0 6px 0 #0d4f8f}
+.live-box.win .clock{font-size:34px}
+.live-sub{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.live-stats{margin:0 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.fete{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;text-align:center;overflow:hidden;padding:16px}
+.fete[hidden]{display:none}
+.fete.win{background:#2490e8}
+.fete canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.fete-in{position:relative;z-index:3;max-width:860px;width:100%;max-height:100%;overflow:hidden auto;padding:8px 0 12px}
+.fete-crown{display:inline-block;font-size:clamp(54px,11vh,104px);line-height:1.1;animation:bob 2.2s ease-in-out infinite}
+.fete-eyebrow{display:block;margin:6px 0 0;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.fete h2{margin:4px 0 10px;font-size:clamp(24px,5vw,46px);font-weight:800;line-height:1.2;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.fete-big{font-size:clamp(54px,13vw,150px);font-weight:800;line-height:1.12;font-variant-numeric:tabular-nums;text-shadow:0 7px 0 rgba(0,0,0,.18);overflow-wrap:anywhere}
+.fete.win .fete-big{display:inline-block;background:#fff;color:var(--red-deep);text-shadow:none;border-radius:32px;padding:14px 34px;font-size:clamp(32px,7vw,78px);text-transform:uppercase;box-shadow:0 10px 0 #0d4f8f,0 24px 60px rgba(0,0,0,.25);max-width:100%;animation:rise 1.4s cubic-bezier(.2,.9,.25,1.15) both}
+.fete-code{margin:14px 0 0;font-size:clamp(20px,3.4vw,32px);font-weight:800;letter-spacing:.08em}
+.fete-sub{margin:8px auto 18px;font-size:clamp(14px,2.2vw,20px);font-weight:700;max-width:640px}
+.fete.win .fete-code,.fete.win .fete-sub{display:table;margin-left:auto;margin-right:auto;background:#0d4f8f;border-radius:100px;padding:5px 20px}
+.fete.win .fete-code{margin-top:20px}
+.fete-code:empty{display:none!important}
+.fete button{background:#fff;color:var(--red-deep);border:0;border-radius:100px;padding:12px 28px;font:800 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.cloud{position:absolute;z-index:1;width:180px;height:56px;background:#fff;border-radius:100px;opacity:0;pointer-events:none}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:86px;height:86px;left:26px;top:-42px}
+.cloud:after{width:62px;height:62px;right:24px;top:-28px}
+.fete.win .cloud{opacity:.92;animation:drift 38s linear infinite}
+.cloud.c1{top:12%;left:-220px}
+.cloud.c2{top:74%;left:-220px;animation-delay:-12s!important;transform:scale(1.4)}
+.cloud.c3{top:40%;left:-220px;animation-delay:-25s!important}
+.cloud.c4{top:90%;left:-220px;animation-delay:-5s!important}
+@keyframes drift{from{translate:0 0}to{translate:calc(100vw + 460px) 0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes rise{from{transform:translateY(70vh) scale(.4);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fete-crown,.fete.win .fete-big,.fete.win .cloud{animation:none}.fete.win .cloud{opacity:0}}
 .rules{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
 .rules li{margin:0 0 6px}
 .rules b{color:var(--ink)}
@@ -108,40 +145,24 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
     <div class="six"><span class="n">6</span><span class="u"><b>THÁNG</b><span>MIỄN PHÍ</span></span></div>
     <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z"/></svg>GOOGLE AI PRO · 5 TB</div>
     <div class="perks"><span>Ứng dụng Gemini: hạn mức cao gấp 4 lần</span><span>Bộ nhớ 5 TB</span><span>Google Flow</span><span>Gemini Notebook</span><span>Google AI Studio</span><span>Antigravity</span></div>
-    <p class="draw">Quay số công khai ngày 9/12</p>
+    <p class="draw">Quay số lúc 10:00 ngày 9/12</p>
     <span id="count" class="count" role="timer"></span>
   </div>
 </section>
 
 <section class="card panel">
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-t="send" class="on" aria-selected="true">Ghi nhận</button>
+    <button type="button" role="tab" data-t="draw" class="on" aria-selected="true">🎉 Quay số</button>
     <button type="button" role="tab" data-t="mine" aria-selected="false">Vé của tôi</button>
     <button type="button" role="tab" data-t="rules" aria-selected="false">Thể lệ</button>
   </div>
 
-  <div id="t-send" class="tp">
-    <div class="how">
-      <div><b>1 vé</b><span>Làm khảo sát xong là tự có</span></div>
-      <div><b>+1 vé</b><span>Mỗi đồng nghiệp bạn rủ làm khảo sát</span></div>
-    </div>
-    <form id="form">
-      <div class="two">
-        <div><label for="a">Người rủ (bạn)</label><input id="a" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
-        <div><label for="b">Người được rủ</label><input id="b" inputmode="numeric" maxlength="16" placeholder="Mã NV: 2xxxxxx" required></div>
-      </div>
-      <p class="idnote">Ghi mã dạng <b>2xxxxxx</b>, không cần ghi 300-.</p>
-      <label class="file" for="file"><span id="fileName">📷 Đính kèm ảnh xác nhận (không bắt buộc)</span></label>
-      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <button id="send" class="go">Ghi nhận &amp; nhận vé</button>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-    </form>
-    <p class="confirm">Khi bấm gửi, bạn xác nhận người được rủ đã đồng ý cho bạn dùng mã nhân viên của họ.</p>
-    <ul class="steps">
-      <li class="y"><i aria-hidden="true">✓</i><span><b>Chỉ cần cả 2 người đã làm khảo sát</b> là bạn được cộng vé ngay, không cần ảnh.</span></li>
-      <li class="w"><i aria-hidden="true">!</i><span>Nếu một trong hai chưa làm, web sẽ báo để bạn <b>làm khảo sát rồi gửi lại</b> sau vài phút.</span></li>
-      <li class="n"><i aria-hidden="true">✕</i><span>Khai sai thông tin sẽ <b>bị loại và mất vé</b> khi rà soát.</span></li>
-    </ul>
+  <div id="t-draw" class="tp live">
+    <p class="live-title" id="liveTitle">Hệ thống tự quay số lúc 10:00 · 9/12</p>
+    <div class="live-box" id="liveBox"><span class="clock" id="liveClock" role="timer">--:--:--</span></div>
+    <p class="live-sub" id="liveSub">Chúc mừng bạn đã tham gia SLIM WORK. Giữ trang này để xem ai may mắn nhé!</p>
+    <p class="live-stats" id="liveStats"></p>
+    <button type="button" class="go" id="liveOpen">🎊 Xem toàn màn hình</button>
   </div>
 
   <div id="t-mine" class="tp" hidden>
@@ -155,27 +176,36 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 10px}
 
   <div id="t-rules" class="tp" hidden>
     <ul class="rules">
-      <li><b>Vé khảo sát:</b> mỗi mã nhân viên đã làm khảo sát = 1 vé, tự động.</li>
+      <li><b>Vé khảo sát:</b> mỗi mã nhân viên đã làm khảo sát trước 23:59 ngày 8/12 = 1 vé, tự động.</li>
       <li><b>Vé rủ:</b> mỗi đồng nghiệp bạn rủ làm khảo sát = +1 vé; lượt ghi nhận trước hết 6/12 đã được tính 2 vé. Cả người rủ và người được rủ đều phải đã làm khảo sát. Mỗi người chỉ được ghi nhận là người được rủ một lần. Không giới hạn số vé.</li>
       <li><b>Quà:</b> 6 tháng gói Google AI Pro (5 TB): ứng dụng Gemini hạn mức cao gấp 4 lần, Google Flow, Gemini Notebook, Google AI Studio, Antigravity, bộ nhớ 5 TB và các lợi ích khác của gói. Chỉ có một phần quà.</li>
-      <li><b>Lịch:</b> nhận lượt rủ đến hết 8/12, quay số công khai 9/12. Ban tổ chức kiểm tra mẫu; gian lận bị loại và vé bị hủy. Số vé là tạm tính.</li>
-      <li><b>Riêng tư:</b> khảo sát ẩn danh, hệ thống không lưu câu trả lời. Mã nhân viên (và ảnh nếu bạn gửi) chỉ dùng để xác minh và trao quà, được xóa sau thời hạn công ty phê duyệt.</li>
+      <li><b>Lịch:</b> đã đóng nhận lượt rủ lúc 23:59 ngày 8/12; hệ thống tự quay số ngẫu nhiên lúc 10:00 ngày 9/12 và công bố ngay trên trang này. Gian lận bị loại và vé bị hủy.</li>
+      <li><b>Riêng tư:</b> hệ thống không đọc câu trả lời khảo sát, chỉ dùng mã nhân viên và thời gian trả lời để tính vé. Khi công bố, trang hiển thị công khai họ tên (theo khảo sát) và mã nhân viên che bớt của người thắng. Mã nhân viên và ảnh được xóa sau thời hạn công ty phê duyệt.</li>
     </ul>
   </div>
 
-  <div id="shareRow" class="share" hidden>
-    <button id="copy" type="button" class="alt">📋 Sao chép lời rủ gửi đồng nghiệp</button>
-    <p id="copyStatus" class="hint" role="status" aria-live="polite"></p>
-  </div>
 </section>
 </main>
 <footer>SLIM WORK Campaign</footer>
 </div>
+
+<div id="fete" class="fete" role="dialog" aria-modal="true" aria-labelledby="feteTitle">
+  <canvas id="feteFx" aria-hidden="true"></canvas>
+  <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div><div class="cloud c4" aria-hidden="true"></div>
+  <div class="fete-in" aria-live="polite">
+    <div class="fete-crown" id="feteCrown" aria-hidden="true">🎉</div>
+    <p class="fete-eyebrow">SLIM WORK Campaign</p>
+    <h2 id="feteTitle">Chào mừng bạn đến giờ quay số!</h2>
+    <div class="fete-big" id="feteBig">--:--:--</div>
+    <p class="fete-code" id="feteCode"></p>
+    <p class="fete-sub" id="feteSub">Hệ thống tự quay lúc 10:00 ngày 9/12</p>
+    <button type="button" id="feteClose">Xem trang &amp; số vé của tôi</button>
+  </div>
+</div>
 <script>
-// Web app Apps Script đóng vai backend JSON (Execute as: owner, truy cập: Bất kỳ ai). Trang này không rời gift.csrslimwork.ap.vn.
+// Web app Apps Script đóng vai backend JSON (Execute as: owner, truy cập: Bất kỳ ai).
 const API = 'https://script.google.com/macros/s/AKfycbxevSpOfZguow8fjHt4lyAqJURARuvlHw_JYhUmLZLwHIK96uAByiCubSWjVL3tYT28/exec';
 const $ = id => document.getElementById(id);
-let isOpen = true;
 
 function norm(v) {
   const s = String(v || '').trim().replace(/^300\s*-\s*/, '');
@@ -183,93 +213,111 @@ function norm(v) {
   return s.replace(/^0+/, '') || null;
 }
 function say(el, text, cls) { $(el).textContent = text; $(el).className = 'status ' + (cls || ''); }
-async function call(url, opt) {
+async function call(url) {
   let r, j;
-  try { r = await fetch(url, opt); j = await r.json(); } catch (e) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
+  try { r = await fetch(url); j = await r.json(); } catch (e) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
   if (!j.ok) throw Error(j.error || 'Có lỗi xảy ra. Thử lại sau.');
   return j.data;
 }
 const getStatusApi = id => call(API + '?action=status' + (id ? '&id=' + encodeURIComponent(id) : ''));
-const submitApi = d => call(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'submit' }, d)) }); // không đặt Content-Type để tránh preflight CORS
+const getDrawApi = () => call(API + '?action=draw');
 
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   document.querySelectorAll('.tp').forEach(p => { p.hidden = p.id !== 't-' + b.dataset.t; });
 }));
 
-const REF = norm(new URLSearchParams(location.search).get('ref')) || '';  // ID người rủ lấy từ link ?ref=
-if (REF) { $('a').value = REF; $('b').focus(); }
+// ---------- Quay số ----------
+const D = { at: Date.parse('2026-12-09T10:00:00+07:00'), offset: 0, done: false, pending: false, win: null, stats: '', poll: 0, shown: '' };
+const serverNow = () => Date.now() + D.offset;
+const two = n => String(n).padStart(2, '0');
+function left() {
+  const t = Math.max(0, Math.ceil((D.at - serverNow()) / 1000));
+  const d = Math.floor(t / 86400);
+  return (d ? d + ' ngày ' : '') + two(Math.floor(t % 86400 / 3600)) + ':' + two(Math.floor(t % 3600 / 60)) + ':' + two(t % 60);
+}
+const phase = () => D.done ? 'win' : serverNow() >= D.at ? 'roll' : 'wait';
+const fake = () => '2' + Math.floor(Math.random() * 10) + 'xxx' + two(Math.floor(Math.random() * 100));
 
-$('file').addEventListener('change', () => {
-  const f = $('file').files[0];
-  $('fileName').textContent = f ? '📷 ' + f.name : '📷 Đính kèm ảnh xác nhận (không bắt buộc)';
-});
-
-function showBanner(s) {
-  const b = $('banner');
-  isOpen = s.open;
-  const stats = 'Đã có ' + s.total + ' vé từ ' + s.people + ' người';
-  if (!s.open) {
-    b.className = 'strip closed';
-    b.textContent = 'Đã đóng nhận lượt rủ · quay số công khai 9/12 · ' + stats;
-    $('send').disabled = true;
-  } else if (s.gold) {
+function render() {
+  const ph = phase();
+  const fete = $('fete'), box = $('liveBox');
+  const name = D.win ? (D.win.name || 'Mã ' + D.win.code) : '';
+  const changed = D.shown !== ph;
+  D.shown = ph;
+  fete.classList.toggle('win', ph === 'win');
+  box.classList.toggle('win', ph === 'win');
+  if (ph === 'wait') {
+    $('feteBig').textContent = left();
+    $('liveClock').textContent = left();
+  } else if (ph === 'roll') {
+    const t = D.pending ? '⏳' : fake();
+    $('feteBig').textContent = t;
+    $('liveClock').textContent = t;
+    $('feteTitle').textContent = D.pending ? 'Ban tổ chức đang kiểm tra' : 'Đang quay số…';
+    $('liveTitle').textContent = $('feteTitle').textContent;
+    $('feteSub').textContent = D.pending ? 'Kết quả sẽ tự hiện tại đây, bạn không cần tải lại trang.' : 'Hồi hộp chưa? Ai sẽ là người may mắn đây!';
+    $('liveSub').textContent = $('feteSub').textContent;
+  } else if (changed) {
+    $('feteCrown').textContent = '👑';
+    $('feteTitle').textContent = 'Xin chúc mừng người chiến thắng!';
+    $('feteBig').textContent = name;
+    $('feteCode').textContent = D.win.name ? 'Mã nhân viên ' + D.win.code : '';
+    $('feteSub').textContent = 'Trúng 6 tháng Google AI Pro (5 TB) · Vé số ' + D.win.ticket + ' trong ' + D.win.total + ' vé';
+    $('feteClose').textContent = 'Xem trang';
+    $('liveTitle').textContent = '👑 Xin chúc mừng người chiến thắng!';
+    $('liveClock').textContent = name;
+    $('liveSub').textContent = (D.win.name ? 'Mã nhân viên ' + D.win.code + ' · ' : '') + 'trúng 6 tháng Google AI Pro (5 TB)';
+    document.querySelector('.draw').textContent = '👑 ' + name;
+    if (D.stats) $('liveStats').textContent = '🎟️ ' + D.stats;
+    if ($('count')) $('count').textContent = '🎉 Đã công bố người thắng';
+    const b = $('banner');
     b.className = 'strip gold';
-    b.textContent = '⚡ Giờ vàng: ghi nhận trước hết 6/12 được ×2 vé · ' + stats;
-  } else {
-    b.className = 'strip';
-    b.textContent = 'Nhận lượt rủ đến hết 8/12 · ' + stats;
+    b.textContent = '🎉 Chúc mừng ' + name + ' đã trúng giải!' + (D.stats ? ' · ' + D.stats : '');
+    openFete();
+    if (window.fx) window.fx.celebrate();
   }
 }
 
-function loadStatus() {
-  getStatusApi().then(showBanner)
-    .catch(() => { $('banner').textContent = 'Không tải được thông tin chương trình. Bạn vẫn có thể gửi lượt rủ.'; });
+function take(data) {
+  if (!data || !data.draw) return;
+  D.offset = data.now - Date.now();
+  D.at = data.draw.at;
+  D.pending = !!data.draw.pending;
+  if (data.draw.done) { D.done = true; D.win = data.draw; }
+  render();
 }
-loadStatus();
+// Hỏi kết quả sau giờ quay: giãn ngẫu nhiên để nhiều người mở trang không dồn cùng một lúc.
+function schedulePoll(ms) {
+  if (D.done || D.poll) return;
+  D.poll = setTimeout(() => {
+    getDrawApi().then(take).catch(() => {}).finally(() => { D.poll = 0; if (!D.done) schedulePoll((D.pending ? 15000 : 5000) + Math.random() * 4000); });
+  }, ms);
+}
+setInterval(() => {
+  if (D.done) return;
+  render();
+  if (phase() === 'roll') schedulePoll(Math.random() * 1500);
+}, 250);
 
-async function compress(f) {
-  if (f.size > 15000000) throw Error('Ảnh gốc tối đa 15 MB.');
-  const u = URL.createObjectURL(f);
-  try {
-    const im = new Image();
-    im.src = u;
-    await im.decode();
-    const scale = Math.min(1, 1600 / Math.max(im.width, im.height));
-    const c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(im.width * scale));
-    c.height = Math.max(1, Math.round(im.height * scale));
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(im, 0, 0, c.width, c.height);
-    let data = c.toDataURL('image/jpeg', .85);
-    if (data.length > 2600000) data = c.toDataURL('image/jpeg', .60);
-    if (data.length > 2600000) throw Error('Ảnh quá lớn. Vui lòng chọn ảnh nhỏ hơn.');
-    return data.split(',')[1];
-  } finally { URL.revokeObjectURL(u); }
-}
+function openFete() { $('fete').hidden = false; $('feteClose').focus(); if (window.fx) window.fx.start(); }
+function closeFete() { $('fete').hidden = true; if (window.fx) window.fx.stop(); }
+$('feteClose').addEventListener('click', closeFete);
+$('liveOpen').addEventListener('click', () => { openFete(); if (window.fx) window.fx.burst(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFete(); });
+render();
 
-let shareText = '';
-function showShare(id) {
-  const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(id);
-  shareText = 'Mình vừa làm khảo sát SLIM WORK Campaign. Bạn làm khảo sát tại https://csrslimwork.ap.vn/ rồi ghi nhận mình là người rủ tại đây, bạn có vé quay số 6 tháng Google AI Pro (5 TB) (khảo sát xong là có vé), mình được thêm vé nhé: ' + link;
-  $('shareRow').hidden = false;
-  $('copyStatus').textContent = '';
+// ---------- Số liệu và vé của tôi ----------
+function showBanner(s) {
+  D.stats = s.total + ' vé từ ' + s.people + ' người';
+  $('liveStats').textContent = '🎟️ ' + D.stats + (D.done ? '' : ' đang chờ may mắn');
+  if (D.done) return;
+  const b = $('banner');
+  b.className = 'strip closed';
+  b.textContent = 'Đã đóng nhận lượt rủ · tự quay số lúc 10:00 ngày 9/12 · ' + D.stats;
 }
-async function copyText(t) {
-  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (e) { /* dùng cách dự phòng */ }
-  const ta = document.createElement('textarea');
-  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-  ta.remove();
-  return ok;
-}
-$('copy').addEventListener('click', async () => {
-  $('copyStatus').textContent = (await copyText(shareText)) ? 'Đã sao chép. Dán vào Zalo hoặc tin nhắn nhé.' : 'Chưa tự sao chép được. Hãy chụp màn hình hoặc nhờ ban tổ chức gửi link.';
-});
+getStatusApi().then(s => { showBanner(s); take(s); })
+  .catch(() => { $('banner').textContent = 'Chưa tải được số liệu. Trang sẽ tự cập nhật.'; });
 
 $('mineForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -278,44 +326,76 @@ $('mineForm').addEventListener('submit', e => {
   say('mineStatus', 'Đang tra…', '');
   getStatusApi(id).then(s => {
     const pct = s.total ? (s.mine / s.total * 100).toFixed(1) : '0';
-    if (!s.survey) {
-      say('mineStatus', 'Chưa thấy mã ' + id + ' trong danh sách đã làm khảo sát' + (s.referral ? ', nhưng có ' + s.referral + ' vé từ lượt rủ' : '') + '. Làm khảo sát tại https://csrslimwork.ap.vn/ để nhận vé (có thể mất vài phút để cập nhật).', 'error');
-    } else {
-      say('mineStatus', 'Mã ' + id + ' có ' + s.mine + ' vé: ' + s.survey + ' vé làm khảo sát + ' + s.referral + ' vé từ lượt rủ. Tổng ' + s.total + ' vé (' + pct + '%). Số vé là tạm tính.', 'success');
-      showShare(id);
-    }
-    showBanner(s);
+    if (!s.survey) say('mineStatus', 'Không thấy mã ' + id + ' trong danh sách làm khảo sát trước hạn.', 'error');
+    else say('mineStatus', 'Mã ' + id + ' có ' + s.mine + ' vé: ' + s.survey + ' vé làm khảo sát + ' + s.referral + ' vé từ lượt rủ. Tổng ' + s.total + ' vé (' + pct + '%).', 'success');
+    showBanner(s); take(s);
   }).catch(err => say('mineStatus', err.message || 'Không tra được. Thử lại sau.', 'error'));
 });
-
-$('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const a = norm($('a').value), b = norm($('b').value);
-  if (!a || !b) { say('status', 'Nhập đủ hai mã nhân viên (5–12 chữ số).', 'error'); return; }
-  if (a === b) { say('status', 'Không thể tự giới thiệu chính mình.', 'error'); return; }
-  if (!isOpen) { say('status', 'Đã đóng nhận lượt rủ.', 'error'); return; }
-  $('send').disabled = true;
-  say('status', 'Đang xử lý…', '');
-  try {
-    const f = $('file').files[0];
-    const base64 = f ? await compress(f) : '';
-    say('status', 'Đang gửi…', '');
-    submitApi(base64 ? { a: a, b: b, mime: 'image/jpeg', base64: base64 } : { a: a, b: b }).then(r => {
-      say('status', 'Đã ghi nhận! Bạn nhận thêm ' + r.referrerTickets + ' vé' + (r.gold ? ' (giờ vàng ×2)' : '') + '. Mã hồ sơ: ' + r.id, 'success');
-      $('form').reset();
-      $('fileName').textContent = '📷 Đính kèm ảnh xác nhận (không bắt buộc)';
-      $('send').disabled = false;
-      showShare(a);
-      loadStatus();
-    }).catch(err => {
-      say('status', err.message || 'Không gửi được. Vui lòng thử lại.', 'error');
-      $('send').disabled = false;
-    });
-  } catch (err) {
-    say('status', err.message, 'error');
-    $('send').disabled = false;
+</script>
+<script>
+// Pháo giấy và pháo hoa phủ toàn màn hình.
+(function () {
+  const box = document.getElementById('fete'), cv = document.getElementById('feteFx');
+  if (!cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['#ffffff', '#ffd23f', '#ff5964', '#35e0a1', '#7cc6ff', '#ff9ff3', '#ffe9a8'];
+  let W = 0, H = 0, bits = [], sparks = [], raf = 0, last = 0, rainUntil = 0, party = false, nextRocket = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = () => COLORS[Math.floor(Math.random() * COLORS.length)];
+  function size() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-});
+  function piece(x, y, vx, vy) { bits.push({ x, y, vx, vy, w: rnd(6, 11), h: rnd(9, 16), r: rnd(0, 6.3), vr: rnd(-7, 7), c: pick() }); }
+  // Hai "súng bông" ở hai góc dưới bắn lên.
+  function burst() {
+    if (reduce) return;
+    for (let i = 0; i < 90; i++) {
+      piece(-10, H * .85, rnd(120, Math.max(300, W * .65)), -rnd(380, Math.max(520, H * 1.15)));
+      piece(W + 10, H * .85, -rnd(120, Math.max(300, W * .65)), -rnd(380, Math.max(520, H * 1.15)));
+    }
+    rainUntil = Math.max(rainUntil, performance.now() + 3500);
+    start();
+  }
+  function firework() {
+    const x = rnd(W * .1, W * .9), y = rnd(H * .08, H * .45), c = pick();
+    for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, v = rnd(90, 240); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c }); }
+  }
+  function frame(now) {
+    raf = 0;
+    if (box.hidden || document.hidden) return;
+    const dt = last ? Math.min(.04, (now - last) / 1000) : .016; last = now;
+    ctx.clearRect(0, 0, W, H);
+    if ((party || now < rainUntil) && bits.length < 420) for (let i = 0; i < (party ? 3 : 2); i++) piece(rnd(0, W), -16, rnd(-30, 30), rnd(60, 160));
+    if (party && now > nextRocket) { firework(); nextRocket = now + rnd(500, 1100); }
+    bits = bits.filter(b => b.y < H + 24);
+    bits.forEach(b => {
+      b.vy = Math.min(b.vy + 520 * dt, 190); b.vx *= 1 - 1.1 * dt;
+      b.x += b.vx * dt + Math.sin(now / 300 + b.r) * .4; b.y += b.vy * dt; b.r += b.vr * dt;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.scale(1, Math.abs(Math.cos(b.r * .7)) * .8 + .2);
+      ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+    });
+    sparks = sparks.filter(p => p.life > 0);
+    sparks.forEach(p => {
+      p.life -= dt * .8; p.vy += 90 * dt; p.vx *= 1 - .9 * dt; p.vy *= 1 - .9 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, 6.3); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (party || now < rainUntil || bits.length || sparks.length) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!reduce && !raf && !box.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  window.fx = {
+    start, burst,
+    stop() { if (raf) cancelAnimationFrame(raf); raf = 0; },
+    celebrate() { party = true; burst(); }
+  };
+  addEventListener('resize', size);
+  document.addEventListener('visibilitychange', start);
+  size();
+  if (box.classList.contains('win')) window.fx.celebrate(); else burst(); // tung bông ngay khi vừa vào
+})();
 </script>
 <script>
 // Hiệu ứng thẻ quà tặng: tia sáng quay, pháo giấy, ngôi sao lấp lánh, vé trôi (canvas). Tắt khi ngoài màn hình / tab ẩn / người dùng giảm chuyển động.
@@ -413,16 +493,10 @@ $('form').addEventListener('submit', async e => {
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(card); else { window.addEventListener('resize', resize); }
   resize();
 
-  // Đếm ngược tới hết ngày 8/12 (đóng nhận lượt rủ)
-  var CLOSE = new Date('2026-12-09T00:00:00+07:00').getTime(), cd = document.getElementById('count');
-  function tick() {
-    if (!cd) return;
-    var ms = CLOSE - Date.now();
-    if (ms <= 0) { cd.textContent = 'Đã đóng nhận lượt rủ'; return; }
-    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-    cd.textContent = 'Còn ' + d + ' ngày ' + h + ' giờ ' + m + ' phút nữa là đóng';
-  }
-  tick(); setInterval(tick, 30000);
+  // Đồng hồ nhỏ trên thẻ quà: dùng chung giờ máy chủ với màn quay số.
+  var cd = document.getElementById('count');
+  function tick() { if (cd) cd.textContent = phase() === 'wait' ? 'Còn ' + left() + ' nữa là quay số' : phase() === 'roll' ? 'Đang quay số…' : '🎉 Đã công bố người thắng'; }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
